@@ -1,65 +1,61 @@
+-- DML (Data Manipulation Language)
+-- INSERT (Cadastrar)
+-- UPDATE (Atualizar)
+-- DELETE (Apaga)
 
-SET search_path TO ecommerce;
---Criar Schema
-CREATE SCHEMA ecommerce;
+-- OPCIONAL
+-- SET search_path TO <SCHEMA>;
+-- clinica.paciente -> paciente
 
---Criar Tabela
-CREATE TABLE ecommerce.cliente (
-id_cliente INT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-nome_completo TEXT NOT NULL,
-email TEXT NOT NULL,
-senha TEXT NOT NULL,
-telefone TEXT,
-data_cadastro TIMESTAMPTZ
- 
-);
+--INSERT INTO <SCHEMA>.<TABELA>(<COLUNAS>) VALUES
+INSERT INTO clinica.medico(nome, especialidade, crm) VALUES
+('Pedro', 'Nutricionista', '123456'),
+('Luna', 'Fisioterapeuta', '160108')
 
-CREATE TABLE ecommerce.pedido (
-id_pedido INT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-id_cliente INT NOT NULL,
-data_pedido TIMESTAMPTZ,
-valor_total NUMERIC (10,4),
-status TEXT NOT NULL,
-
-FOREIGN KEY (id_cliente)
-REFERENCES ecommerce.cliente(id_cliente)
-);
-
-CREATE TABLE ecommerce.pagamento (
-id_pagamento INT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-id_pedido INT NOT NULL,
-forma_pagamento TEXT NOT NULL,
-status TEXT NOT NULL,
-data_pagamento TIMESTAMPTZ NOT NULL,
-
-FOREIGN KEY (id_pedido)
-REFERENCES ecommerce.pedido (id_pedido)
-);
-
-CREATE TABLE ecommerce.produto (
-id_produto INT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-nome_produto TEXT NOT NULL,
-descricao TEXT NOT NULL,
-preco NUMERIC (10,2) NOT NULL,
-estoque_disponivel INT NOT NULL,
-imagem_url TEXT NOT NULL,
-id_item INT NOT NULL
-
-);
-
-CREATE TABLE ecommerce.item_do_pedido (
-id_item INT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-id_pedido INT NOT NULL,
-id_produto INT NOT NULL,
-quantidade INT NOT NULL,
-
-FOREIGN KEY (id_pedido)
-REFERENCES ecommerce.pedido(id_pedido),
-FOREIGN KEY (id_produto)
-REFERENCES ecommerce.produto (id_produto)
+--DQL (Data Query Language) - Linguagem de Consulta de Dados
+-- SELECT
+-- SELECT <QUAIS_COLUNAS> FROM <SCHEMA>.<TABELA>
+SELECT * FROM clinica.medico;
 
 
-);
+INSERT INTO clinica.novopaciente(nome, idade, data_nascimento) VALUES
+('Luna', 17, '2007-11-03'),
+
+
+SELECT * FROM clinica.novopaciente;
+
+INSERT INTO clinica.clinica(nome, descricao, endereco) VALUES
+('Clinica SA' , 'A CLinica do ABC' , 'Rua Niteroi')
+
+SELECT * FROM clinica.clinica;
+
+INSERT INTO clinica.consulta(data, valor, id_medico, id_clinica, id_paciente) VALUES
+('2025-08-28 09:30:00-03', 350.99, 1, 1, 2),
+('2025-08-28 09:30:00-03', 510.30, 2, 1, 2)
+
+
+
+
+SELECT * FROM clinica.consulta;
+
+-- UPDATE
+UPDATE clinica.consulta
+SET valor = 260.99
+WHERE id_consulta = 1;
+
+UPDATE clinica.consulta
+SET valor = 530
+WHERE valor > 500 AND valor < 1000;
+
+-- DELETE 
+-- DELETE FROM clinica.medico
+-- WHERE nome = 'Pedro'
+
+
+
+
+
+
 
 
 
